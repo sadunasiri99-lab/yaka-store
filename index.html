@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAKA STORE</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0b0d14; color: #fff; margin: 0; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: #141824; border: 1px solid #252c40; border-radius: 12px; padding: 14px; }
+    .price { font-size: 18px; font-weight: bold; color: #38bdf8; margin: 8px 0; }
+    button { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    #result { margin-top: 16px; padding: 12px; border-radius: 10px; background: #111827; border: 1px solid #1f2937; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h2>YAKA STORE</h2>
+  <div id="products" class="grid"></div>
+  <div id="result">Order status / Key will appear here...</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "p1", name: "Drip Client APKMOD (1 Day)", pid: 101, sellLkr: 650 },
+      { id: "p2", name: "Rezzx Mod (1 Day)", pid: 102, sellLkr: 550 },
+      { id: "p3", name: "Rezzx Mod (7 Days)", pid: 103, sellLkr: 2100 }
+    ];
+
+    const productsEl = document.getElementById("products");
+    const resultEl = document.getElementById("result");
+
+    PRODUCTS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div><strong>${item.name}</strong></div>
+        <div class="price">LKR ${item.sellLkr}</div>
+        <button onclick="buyItem(${item.pid}, '${item.name}')">Buy Now</button>
+      `;
+      productsEl.appendChild(card);
+    });
+
+    async function buyItem(pid, name) {
+      resultEl.textContent = `Processing ${name} (PID: ${pid})...`;
+      try {
+        const res = await fetch("/api/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pid, quantity: 1 })
+        });
+        const data = await res.json();
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultEl.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
