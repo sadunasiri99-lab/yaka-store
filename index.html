@@ -73,8 +73,6 @@ nav a:hover{color:var(--cyan)}
   font-weight:bold;
   cursor:pointer;
 }
-
-/* HERO BANNER IMAGE */
 .hero{
   position:relative;
   overflow:hidden;
@@ -84,7 +82,10 @@ nav a:hover{color:var(--cyan)}
   justify-content:center;
   text-align:center;
   padding:65px 20px;
-  background:#061329;
+  background:
+    linear-gradient(110deg,#061a38dd,#08102bdd),
+    radial-gradient(ellipse at 15% 50%,#006bff,transparent 38%),
+    radial-gradient(ellipse at 85% 40%,#7a19ff,transparent 35%);
   border-bottom:2px solid var(--cyan);
 }
 .hero-banner-img{
@@ -93,17 +94,18 @@ nav a:hover{color:var(--cyan)}
   width:100%;
   height:100%;
   object-fit:cover;
+  object-position:center;
   z-index:0;
 }
 .hero:before,.hero:after{
   content:"";
   position:absolute;
+  z-index:1;
+  pointer-events:none;
   width:260px;height:260px;
   border:2px solid #00d9ff44;
   border-radius:50%;
   box-shadow:0 0 70px #007bff55;
-  z-index:1;
-  pointer-events:none;
 }
 .hero:before{left:-130px;top:20px}
 .hero:after{right:-130px;bottom:-100px}
@@ -111,13 +113,12 @@ nav a:hover{color:var(--cyan)}
   position:relative;
   z-index:2;
   max-width:850px;
-  text-shadow:0 2px 12px #000;
+  padding:15px;
+  border-radius:18px;
+  background:#03091655;
+  backdrop-filter:blur(2px);
 }
-.crown{
-  font-size:45px;
-  color:var(--cyan);
-  text-shadow:0 0 25px var(--cyan);
-}
+.crown{font-size:45px;color:var(--cyan);text-shadow:0 0 25px var(--cyan)}
 .hero h1{
   font-size:clamp(42px,8vw,78px);
   line-height:1;
@@ -239,9 +240,11 @@ nav a:hover{color:var(--cyan)}
   inset:0;
   width:100%;
   height:100%;
-  min-height:100%;
-  object-fit:cover;
+  object-fit:contain;
+  object-position:center;
+  padding:8px;
   z-index:2;
+  background:#080f20;
 }
 .product-info{padding:17px}
 .product-info ul{
@@ -458,7 +461,8 @@ footer{
 </header>
 
 <section class="hero">
-  <img src="images/yaka-banner.jpg" class="hero-banner-img" alt="YAKA STORE Banner">
+  <img src="images/banner.jpg" class="hero-banner-img" alt="YAKA STORE Banner">
+
   <div class="hero-content">
     <div class="crown">👑</div>
     <h1>YAKA <span>STORE</span></h1>
@@ -587,9 +591,9 @@ const db = firebase.firestore();
 const products = [
   {
     name:"DRIP CLIENT WIRE",
-    image:"images/drip-client.jpg",
     tag:"Proxy • VPN • Secure • Fast",
     symbol:"🌌",
+    image:"images/drip.jpg",
     glow:"#b000ff",
     features:["DRIP WIRE ANDROID / IOS","Stable & Fast"],
     packages:[
@@ -652,23 +656,23 @@ function renderProducts(){
     art.className = "product-art";
     art.style.setProperty("--glow",product.glow);
 
-    const symbol = document.createElement("div");
-    symbol.className = "symbol";
-    symbol.textContent = product.symbol;
-
-    const title = document.createElement("h3");
-    title.textContent = product.name;
-
-    const tag = document.createElement("p");
-    tag.textContent = product.tag;
-
     if(product.image){
-      const img = document.createElement("img");
-      img.className = "product-image";
-      img.src = product.image;
-      img.alt = product.name;
-      art.appendChild(img);
+      const image = document.createElement("img");
+      image.className = "product-image";
+      image.src = product.image;
+      image.alt = product.name;
+      art.appendChild(image);
     }else{
+      const symbol = document.createElement("div");
+      symbol.className = "symbol";
+      symbol.textContent = product.symbol;
+
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+
+      const tag = document.createElement("p");
+      tag.textContent = product.tag;
+
       art.append(symbol,title,tag);
     }
 
@@ -765,6 +769,7 @@ async function sendOrder(){
   messageBox.style.color = "#ffe35a";
   messageBox.textContent = "ඔබගේ Order එක Save කරමින් පවතී...";
 
+  // Prepare WhatsApp tab during the click to reduce popup blocking.
   const waTab = window.open("about:blank","_blank");
 
   try{
