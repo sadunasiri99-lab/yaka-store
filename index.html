@@ -4,514 +4,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YAKA STORE | Premium Gaming Store</title>
+<title>YAKA STORE | Premium Digital Store</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap');
-
-:root {
---bg:#080d19;
---card:#111c30;
---blue:#168cff;
---cyan:#00e5ff;
---white:#f4f8ff;
---muted:#9aabc4;
-}
-
+:root{--bg:#07111f;--card:#101f32;--blue:#087cff;--cyan:#00d9ff;--white:#f5f8ff;--muted:#a8b6ca}
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--white);
-font-family:'Noto Sans Sinhala',sans-serif;
-}
-
-header{
-padding:18px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#0b1425;
-border-bottom:1px solid #1d3452;
-position:sticky;
-top:0;
-z-index:5;
-}
-
-.logo{
-font-size:25px;
-font-weight:800;
-color:var(--cyan);
-letter-spacing:2px;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-margin-left:15px;
-font-size:13px;
-}
-
-.hero{
-padding:85px 7%;
-text-align:center;
-background:radial-gradient(ellipse at top,#123d72 0%,#080d19 65%);
-}
-
-.hero h1{
-font-size:clamp(32px,6vw,58px);
-margin:10px 0;
-}
-
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:#0b192a;border-bottom:1px solid #20344c;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:var(--cyan);letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 55px;background:radial-gradient(ellipse at top,#123e67,#07111f 70%)}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 15px}
 .hero h1 span{color:var(--cyan)}
-
-.hero p{
-color:#c3d4ed;
-max-width:650px;
-margin:15px auto;
-line-height:2;
-}
-
-.btn{
-background:linear-gradient(100deg,#087bff,#00d5ed);
-color:#001326;
-border:0;
-padding:13px 24px;
-border-radius:10px;
-font-weight:800;
-cursor:pointer;
-font-family:inherit;
-text-decoration:none;
-display:inline-block;
-}
-
-section{padding:55px 6%}
-
-.heading{
-text-align:center;
-margin-bottom:30px;
-}
-
-.heading h2{font-size:28px}
-
-.heading p{color:var(--muted)}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:20px;
-}
-
-.product{
-background:linear-gradient(145deg,#152641,#0d1729);
-border:1px solid #263e60;
-border-radius:17px;
-padding:23px;
-transition:.25s;
-}
-
-.product:hover{
-transform:translateY(-5px);
-border-color:var(--cyan);
-}
-
-.product .symbol{font-size:40px}
-
-.product h3{color:var(--cyan)}
-
-.product p{
-color:#b4c5dd;
-line-height:1.8;
-font-size:13px;
-min-height:65px;
-}
-
-.tag{
-font-size:11px;
-color:#7edcff;
-}
-
-.product button{
-width:100%;
-margin-top:12px;
-}
-
-.info{
-background:#101d31;
-border:1px solid #263e60;
-border-radius:16px;
-padding:25px;
-line-height:2;
-}
-
-.info p{color:#c5d4e8}
-
-footer{
-text-align:center;
-padding:28px;
-color:#8fa4c0;
-background:#09111f;
-}
-
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#000c;
-z-index:10;
-align-items:center;
-justify-content:center;
-padding:15px;
-}
-
-.modal-box{
-background:#13213a;
-border:1px solid #315477;
-border-radius:17px;
-padding:25px;
-width:100%;
-max-width:430px;
-max-height:90vh;
-overflow:auto;
-}
-
-.modal-box h2{color:var(--cyan)}
-
-.close{
-float:right;
-background:#263b58;
-color:white;
-border:0;
-padding:7px 12px;
-border-radius:7px;
-cursor:pointer;
-}
-
-.price{
-font-size:20px;
-color:#00e5ff;
-font-weight:bold;
-}
-
-select{
-width:100%;
-padding:13px;
-margin:8px 0 15px;
-border-radius:8px;
-border:1px solid #355171;
-background:#091526;
-color:white;
-font-family:inherit;
-}
-
-label{
-font-size:13px;
-color:#c3d4ed;
-}
-
-@media(max-width:600px){
-nav a{margin-left:8px;font-size:11px}
-.hero{padding:60px 5%}
-section{padding:40px 5%}
-}
+.hero p{color:var(--muted);line-height:1.7}
+.tag{display:inline-block;background:#0c3452;color:var(--cyan);padding:8px 15px;border-radius:30px;font-size:12px;margin-bottom:20px}
+.section{padding:40px 6%;max-width:1200px;margin:auto}
+.section h2{text-align:center;font-size:29px;margin-bottom:28px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#142942,#0c1929);border:1px solid #25415e;border-radius:17px;padding:24px;box-shadow:0 10px 35px #0004}
+.card h3{color:var(--cyan);font-size:21px;margin:0 0 12px}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}
+.price{font-size:23px;font-weight:bold;margin:20px 0}
+button{border:0;border-radius:10px;background:linear-gradient(90deg,#087cff,#00bce8);color:white;padding:13px 18px;font-weight:bold;cursor:pointer;width:100%;font-size:15px}
+button:disabled{opacity:.5;cursor:wait}
+.bank{max-width:600px;margin:auto;background:#10233a;border:1px solid #244765;padding:25px;border-radius:16px;line-height:2}
+.bank strong{color:var(--cyan)}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #20344c}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal-box{width:100%;max-width:430px;background:#102139;border:1px solid #315477;border-radius:18px;padding:25px}
+.modal-box h2{margin-top:0;color:var(--cyan)}
+select{width:100%;padding:14px;border-radius:9px;background:#07111f;color:white;border:1px solid #36516e;margin:10px 0 18px}
+.modal-price{font-size:23px;font-weight:bold;margin:12px 0 20px}
+.close{background:#34465b;margin-top:10px}
+#message{margin-top:14px;font-size:14px;line-height:1.6}
+@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:9px;font-size:12px}.hero{padding:55px 15px}.section{padding:30px 5%}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">YAKA STORE</div>
-<nav>
-<a href="#home">මුල් පිටුව</a>
-<a href="#products">Products</a>
-<a href="#help">උදව්</a>
-</nav>
+  <div class="logo">🔥 YAKA STORE</div>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#bank">Bank Details</a>
+    <a href="https://wa.me/94755986313" target="_blank">Support</a>
+  </nav>
 </header>
 
-<div class="hero" id="home">
-<div class="tag">WELCOME TO YAKA STORE</div>
-<h1>YOUR NEXT LEVEL <span>GAMING</span></h1>
-<p>
-ඔබට අවශ්‍ය Premium Gaming Packages එකම තැනකින්.
-පහසුවෙන් පැකේජය තෝරන්න.
-ඇණවුම WhatsApp හරහා යොමු කරන්න.
-</p>
-<a class="btn" href="#products">පැකේජ බලන්න</a>
-</div>
-
-<section id="products">
-<div class="heading">
-<h2>🎮 අපගේ Products</h2>
-<p>ඔබට අවශ්‍ය Package එක තෝරා ඇණවුම් කරන්න.</p>
-</div>
-
-<div class="grid" id="productGrid"></div>
+<section class="hero">
+  <div class="tag">WELCOME TO YAKA STORE</div>
+  <h1>PREMIUM <span>DIGITAL STORE</span></h1>
+  <p>ඔබට අවශ්‍ය Premium Packages පහසුවෙන් තෝරාගෙන Order කරන්න.<br>Fast Service • Easy Ordering • Customer Support</p>
 </section>
 
-<section id="help">
-<div class="heading">
-<h2>Help Center</h2>
-<p>ඔබට සහාය අවශ්‍යද?</p>
-</div>
-
-<div class="grid">
-
-<div class="info">
-<h3>📦 ඇණවුම් කරන්නේ කෙසේද?</h3>
-<p>
-Product එක තෝරන්න.
-අවශ්‍ය Package එක තෝරන්න.
-Order Now ඔබන්න.
-</p>
-</div>
-
-<div class="info">
-<h3>💳 ගෙවීම් කරන්නේ කෙසේද?</h3>
-<p>
-පහත බැංකු ගිණුමට මුදල් තැන්පත් කර
-ගෙවීම් රිසිට්පත WhatsApp හරහා එවන්න.
-</p>
-</div>
-
-<div class="info">
-<h3>💬 Customer Support</h3>
-<p>ඇණවුම් සහ අනෙකුත් ගැටලු සඳහා අප අමතන්න.</p>
-<a class="btn" href="https://wa.me/94755986313">
-WhatsApp Support
-</a>
-</div>
-
-</div>
+<section class="section" id="products">
+  <h2>🎮 OUR PRODUCTS</h2>
+  <div class="products" id="productList"></div>
 </section>
 
-<section>
-<div class="heading">
-<h2>🏦 බැංකු විස්තර</h2>
-</div>
-
-<div class="info">
-<p>බැංකුව: <b>Bank of Ceylon (BOC)</b></p>
-<p>ශාඛාව: <b>Biyagama</b></p>
-<p>ගිණුමේ නම: <b>H s a s kumara</b></p>
-<p>ගිණුම් අංකය: <b>87839486</b></p>
-
-<button class="btn" onclick="copyAccount()">
-ගිණුම් අංකය Copy කරන්න
-</button>
-</div>
+<section class="section" id="bank">
+  <h2>🏦 BANK PAYMENT DETAILS</h2>
+  <div class="bank">
+    <div>Bank: <strong>Bank of Ceylon (BOC)</strong></div>
+    <div>Branch: <strong>Biyagama</strong></div>
+    <div>Account Name: <strong>H s a s kumara</strong></div>
+    <div>Account Number: <strong>87839486</strong></div>
+    <p style="color:#a8b6ca">ගෙවීම් සිදුකළ පසු WhatsApp හරහා ඔබගේ Payment Receipt එක එවන්න.</p>
+  </div>
 </section>
-
-<footer>
-<div class="logo">YAKA STORE</div>
-<p>© 2026 YAKA STORE. All Rights Reserved.</p>
-<p>Premium Gaming Digital Store</p>
-</footer>
 
 <div class="modal" id="orderModal">
-<div class="modal-box">
-
-<button class="close" onclick="closeModal()">✕</button>
-
-<h2>ඔබගේ ඇණවුම</h2>
-
-<p id="selectedProduct"></p>
-
-<label>Package එක තෝරන්න</label>
-
-<select id="package" onchange="updatePrice()"></select>
-
-<p class="price" id="price"></p>
-
-<div class="info">
-<p>🏦 ගෙවීම් රිසිට්පත WhatsApp හරහා එවන්න.</p>
-<p>ඔබගේ ඇණවුම් විස්තර WhatsApp වෙත යොමු වේ.</p>
+  <div class="modal-box">
+    <h2>🛒 Place Your Order</h2>
+    <p id="selectedProduct"></p>
+    <label for="package">Package එක තෝරන්න:</label>
+    <select id="package" onchange="updatePrice()"></select>
+    <div class="modal-price" id="price">Rs. 0</div>
+    <button id="orderButton" onclick="sendOrder()">CONFIRM ORDER</button>
+    <div id="message"></div>
+    <button class="close" onclick="closeModal()">CLOSE</button>
+  </div>
 </div>
 
-<br>
+<footer>
+  <div class="logo">YAKA STORE</div>
+  <p>© 2026 YAKA STORE. All Rights Reserved.</p>
+  <p>WhatsApp Support: 075 598 6313</p>
+</footer>
 
-<button class="btn" style="width:100%" onclick="sendOrder()">
-WhatsApp හරහා Order කරන්න
-</button>
-
-</div>
-</div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+// YOUR FIREBASE PROJECT CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyDVRM9GEPxNIy1n8WVTyUjWJiZcp0-RfLw",
+  authDomain: "yaka-store.firebaseapp.com",
+  projectId: "yaka-store",
+  storageBucket: "yaka-store.firebasestorage.app",
+  messagingSenderId: "196454692285",
+  appId: "1:196454692285:web:1d9b9e1407c8c40a24ced4",
+  measurementId: "G-9VW506ZHW9"
+};
 
-const products=[
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-{
-name:"DRIP CLIENT WIRE",
-icon:"🌐",
-tag:"Proxy • VPN • Secure • Fast",
-desc:"DRIP WIRE ANDROID / IOS • 100% SECURE • STABLE & FAST • LAG FREE • 24/7 SUPPORT",
-packages:[
-["1 Hour",150],
-["6 Hours",250],
-["12 Hours Option 1",350],
-["12 Hours Option 2",400],
-["1 Day",600],
-["7 Days",1000],
-["15 Days",1500],
-["30 Days",2000]
-]
-},
-
-{
-name:"REZZX MODS",
-icon:"🎯",
-tag:"Non-Root + iOS",
-desc:"PREMIUM MODS • SAFE • STABLE • FAST • Aimbot / Headshot • ESP Location • Non-Root & iOS Supported",
-packages:[
-["2 Hours",250],
-["3 Hours",300],
-["6 Hours",350],
-["12 Hours",450],
-["1 Day",550],
-["3 Days",950],
-["7 Days",1300],
-["10 Days",1800]
-]
-},
-
-{
-name:"PHANTOM PANEL",
-icon:"👻",
-tag:"Android + iOS",
-desc:"PREMIUM MODS • SAFE • STABLE • FAST • PHANTOM ANDROID + IOS • AIMBOT & HEADSHOT • 24/7 SUPPORT",
-packages:[
-["1 Hour",150],
-["6 Hours",250],
-["12 Hours",350],
-["1 Day",400],
-["3 Days",600],
-["7 Days",1000],
-["15 Days",1500],
-["30 Days",2000]
-]
-},
-
-{
-name:"AIM HACK",
-icon:"⚡",
-tag:"Android + iOS",
-desc:"PREMIUM MODS • SAFE • STABLE • FAST • AIM HACK ANDROID + IOS • Aimbot / Headshot • ESP Location • Non-Root",
-packages:[
-["1 Hour",150],
-["6 Hours",250],
-["12 Hours",350],
-["1 Day",400],
-["3 Days",600],
-["7 Days",1000],
-["15 Days",1500],
-["30 Days",2000]
-]
-}
-
+const products = [
+  {
+    name:"DRIP CLIENT WIRE",
+    tag:"Proxy • VPN • Secure • Fast",
+    description:"DRIP WIRE ANDROID / IOS • Stable & Fast",
+    packages:[
+      ["1 Hour",150],["6 Hours",250],["12 Hours Option 1",350],
+      ["12 Hours Option 2",400],["1 Day",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  },
+  {
+    name:"REZZX MODS",
+    tag:"Non-Root + iOS",
+    description:"Premium Mods • Android & iOS Packages",
+    packages:[
+      ["2 Hours",250],["3 Hours",300],["6 Hours",350],
+      ["12 Hours",450],["1 Day",550],["3 Days",950],
+      ["7 Days",1300],["10 Days",1800]
+    ]
+  },
+  {
+    name:"PHANTOM PANEL",
+    tag:"Android + iOS",
+    description:"Premium Panel Packages",
+    packages:[
+      ["1 Hour",150],["6 Hours",250],["12 Hours",350],
+      ["1 Day",400],["3 Days",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  },
+  {
+    name:"AIM HACK",
+    tag:"Android + iOS",
+    description:"Premium Aim Packages",
+    packages:[
+      ["1 Hour",150],["6 Hours",250],["12 Hours",350],
+      ["1 Day",400],["3 Days",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  }
 ];
 
-let current=null;
+let currentProduct = null;
 
-const grid=document.getElementById("productGrid");
+function renderProducts(){
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+  products.forEach((product,index)=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <h3>${product.name}</h3>
+      <div class="tag">${product.tag}</div>
+      <p>${product.description}</p>
+      <div class="price">From Rs. ${Math.min(...product.packages.map(p=>p[1]))}</div>
+      <button onclick="openOrder(${index})">SELECT PACKAGE</button>
+    `;
+    list.appendChild(card);
+  });
+}
 
-products.forEach((p,i)=>{
-
-let card=document.createElement("div");
-
-card.className="product";
-
-card.innerHTML=`
-<div class="symbol">${p.icon}</div>
-<div class="tag">${p.tag}</div>
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<button class="btn" onclick="openOrder(${i})">
-Package තෝරන්න
-</button>
-`;
-
-grid.appendChild(card);
-
-});
-
-function openOrder(i){
-
-current=products[i];
-
-document.getElementById("selectedProduct").textContent=current.name;
-
-let s=document.getElementById("package");
-
-s.innerHTML=current.packages.map((p,i)=>
-`<option value="${i}">${p[0]} - Rs. ${p[1]}</option>`
-).join("");
-
-document.getElementById("orderModal").style.display="flex";
-
-updatePrice();
-
+function openOrder(index){
+  currentProduct = products[index];
+  document.getElementById("selectedProduct").textContent = currentProduct.name;
+  const select = document.getElementById("package");
+  select.innerHTML = "";
+  currentProduct.packages.forEach((item,index)=>{
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = item[0];
+    select.appendChild(option);
+  });
+  document.getElementById("message").textContent = "";
+  document.getElementById("orderButton").disabled = false;
+  document.getElementById("orderModal").style.display = "flex";
+  updatePrice();
 }
 
 function updatePrice(){
-
-let p=current.packages[
-document.getElementById("package").value
-];
-
-document.getElementById("price").textContent=
-"ගෙවිය යුතු මුදල: Rs. "+p[1];
-
+  if(!currentProduct) return;
+  const pack = currentProduct.packages[document.getElementById("package").value];
+  document.getElementById("price").textContent = "Rs. " + pack[1];
 }
 
 function closeModal(){
-
-document.getElementById("orderModal").style.display="none";
-
+  document.getElementById("orderModal").style.display = "none";
 }
 
-function copyAccount(){
+async function sendOrder(){
+  if(!currentProduct) return;
 
-navigator.clipboard.writeText("87839486")
-.then(()=>alert("ගිණුම් අංකය Copy වුණා!"))
-.catch(()=>alert("ගිණුම් අංකය: 87839486"));
+  const button = document.getElementById("orderButton");
+  const messageBox = document.getElementById("message");
+  const pack = currentProduct.packages[document.getElementById("package").value];
 
-}
+  const orderID = "YAKA-" + Date.now();
+  const productName = currentProduct.name;
+  const packageName = pack[0];
+  const price = pack[1];
 
-function sendOrder(){
+  button.disabled = true;
+  button.textContent = "SAVING ORDER...";
+  messageBox.style.color = "#ffd166";
+  messageBox.textContent = "ඔබගේ Order එක Save කරමින් පවතී...";
 
-if(!current)return;
+  // Open a blank tab immediately to avoid popup blocking.
+  const waTab = window.open("about:blank","_blank");
 
-const pack=current.packages[
-document.getElementById("package").value
-];
+  try {
+    await db.collection("orders").add({
+      orderId: orderID,
+      product: productName,
+      package: packageName,
+      price: price,
+      status: "pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
 
-const orderID="YAKA-"+Date.now();
-
-const message=
+    const whatsappMessage =
 `🔥 YAKA STORE - NEW ORDER 🔥
 
 🆔 Order ID: ${orderID}
 
-🎮 Product: ${current.name}
-📦 Package: ${pack[0]}
-💰 Price: Rs. ${pack[1]}
+🎮 Product: ${productName}
+📦 Package: ${packageName}
+💰 Price: Rs. ${price}
 
-📩 කරුණාකර ගෙවීම් රිසිට්පත මෙතැනට එවන්න.
+📩 කරුණාකර ගෙවීම් රිසිට්පත මෙතැනට එවන්න.`;
 
-🏦 Bank: BOC
-🏢 Branch: Biyagama
-👤 Account Name: H s a s kumara
-💳 Account Number: 87839486`;
+    const whatsappURL =
+      "https://wa.me/94755986313?text=" +
+      encodeURIComponent(whatsappMessage);
 
-const whatsappURL=
-"https://wa.me/94755986313?text="+
-encodeURIComponent(message);
+    messageBox.style.color = "#4dffb0";
+    messageBox.textContent = "Order එක සාර්ථකව Save වුණා! WhatsApp විවෘත වෙනවා...";
 
-window.open(whatsappURL,"_blank");
+    if(waTab){
+      waTab.location.href = whatsappURL;
+    }else{
+      window.location.href = whatsappURL;
+    }
 
+    button.textContent = "ORDER SAVED";
+
+  } catch(error) {
+    if(waTab) waTab.close();
+
+    console.error("Order save error:",error);
+    messageBox.style.color = "#ff8585";
+    messageBox.textContent =
+      "Order එක Save වුණේ නැහැ. Firebase Rules සහ Internet Connection පරීක්ෂා කරන්න. Error: " +
+      error.message;
+
+    button.disabled = false;
+    button.textContent = "TRY AGAIN";
+  }
 }
 
+renderProducts();
 </script>
-
 </body>
 </html>
