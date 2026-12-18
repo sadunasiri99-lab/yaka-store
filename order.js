@@ -1,32 +1,46 @@
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+export default {
+  async fetch(request, env) {
+    if (request.method !== "POST") {
+      return Response.json(
+        { error: "Method not allowed" },
+        { status: 405 }
+      );
+    }
+
+    try {
+      const { pid, quantity = 1 } = await request.json();
+
+      if (!env.PANEL_API_KEY) {
+        return Response.json(
+          { error: "Missing PANEL_API_KEY" },
+          { status: 500 }
+        );
+      }
+
+      const response = await fetch(
+        "https://panelstore.shop/api/v1/index.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${env.PANEL_API_KEY}`
+          },
+          body: JSON.stringify({
+            action: "order",
+            pid: Number(pid),
+            quantity: Number(quantity)
+          })
+        }
+      );
+
+      const data = await response.json();
+      return Response.json(data, { status: response.status });
+
+    } catch (err) {
+      return Response.json(
+        { error: "API call failed", details: err.message },
+        { status: 500 }
+      );
+    }
   }
-
-  const { pid, quantity = 1 } = req.body || {};
-  const apiKey = process.env.PANEL_API_KEY;
-
-  if (!apiKey) {
-    return res.status(500).json({ error: "Missing PANEL_API_KEY in Vercel environment variables" });
-  }
-
-  try {
-    const response = await fetch("https://panelstore.shop/api/v1/index.php", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        action: "order",
-        pid: Number(pid),
-        quantity: Number(quantity)
-      })
-    });
-
-    const data = await response.json();
-    return res.status(200).json(data);
-  } catch (err) {
-    return res.status(500).json({ error: "API call failed", details: err.message });
-  }
-}
+};
