@@ -827,5 +827,305 @@ async function sendOrder(){
 renderProducts();
 </script>
 
+<!-- YAKA STORE PREMIUM PRODUCT DESIGN -->
+<style>
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.product-card {
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg,#111827,#070b16);
+  border: 1px solid #79572b;
+  border-radius: 23px;
+  box-shadow: 0 12px 35px #0009,0 0 20px #ff980022;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffbd45;
+  box-shadow: 0 0 28px #ff980055;
+}
+
+.product-banner {
+  min-height: 270px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 40%,var(--glow),transparent 45%),
+    radial-gradient(circle at 85% 30%,#0758a955,transparent 40%),
+    linear-gradient(130deg,#17102e,#080d1c);
+}
+
+.product-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 35px,
+    #ffffff08 36px 38px
+  );
+}
+
+.product-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .8;
+  z-index: 1;
+}
+
+.product-banner-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 35px 15px;
+  text-shadow: 0 3px 15px #000;
+}
+
+.product-banner-symbol {
+  display: block;
+  font-size: 75px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 20px var(--glow));
+}
+
+.product-banner-title {
+  color: white;
+  font-size: clamp(27px,6vw,45px);
+  font-weight: 1000;
+  margin: 0;
+}
+
+.product-banner-tag {
+  color: #ffe16b;
+  font-size: 15px;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.product-online {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 4;
+  background: #008c6955;
+  border: 1px solid #22ffc0;
+  color: #54ffd0;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+.product-showcase-body {
+  padding: 22px;
+}
+
+.product-showcase-name {
+  color: white;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 1000;
+  margin: 0 0 18px;
+}
+
+.product-feature-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.product-feature-chip {
+  background: linear-gradient(145deg,#33291c,#17151b);
+  border: 1px solid #ffb83d77;
+  color: #ffd05b;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.product-feature-chip:before {
+  content: "⚡ ";
+}
+
+.product-showcase-price {
+  text-align: center;
+  color: #dce8ff;
+  font-weight: 900;
+  margin: 18px 0;
+}
+
+.product-showcase-price strong {
+  color: #ffe35b;
+  font-size: 29px;
+  margin-left: 5px;
+  text-shadow: 0 0 15px #ffb52e55;
+}
+
+.product-showcase-buy {
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#ffad08,#ff6500);
+  color: white;
+  font-size: 16px;
+  font-weight: 1000;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #a74400,0 0 20px #ff850044;
+  transition: .2s;
+}
+
+.product-showcase-buy:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+@media(max-width:600px) {
+  .product-banner {
+    min-height: 210px;
+  }
+
+  .product-showcase-body {
+    padding: 17px 13px;
+  }
+
+  .product-feature-chip {
+    font-size: 10px;
+    padding: 9px;
+  }
+
+  .product-showcase-buy {
+    font-size: 14px;
+  }
+}
+</style>
+
+<script>
+// PREMIUM PRODUCT DISPLAY
+// Existing Order System remains connected.
+
+function renderProducts() {
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+
+  products.forEach((product,index) => {
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.style.setProperty("--glow",product.glow || "#852cff");
+
+    // PRODUCT BANNER
+    const banner = document.createElement("div");
+    banner.className = "product-banner";
+
+    if(product.image) {
+      const img = document.createElement("img");
+      img.className = "product-banner-img";
+      img.src = product.image;
+      img.alt = product.name;
+
+      img.onerror = function() {
+        this.remove();
+      };
+
+      banner.appendChild(img);
+    }
+
+    const online = document.createElement("div");
+    online.className = "product-online";
+    online.textContent = "● ONLINE";
+
+    const content = document.createElement("div");
+    content.className = "product-banner-content";
+
+    const symbol = document.createElement("span");
+    symbol.className = "product-banner-symbol";
+    symbol.textContent = product.symbol || "👑";
+
+    const title = document.createElement("h2");
+    title.className = "product-banner-title";
+    title.textContent = product.name;
+
+    const tag = document.createElement("div");
+    tag.className = "product-banner-tag";
+    tag.textContent = product.tag || "PREMIUM DIGITAL";
+
+    content.append(symbol,title,tag);
+    banner.append(online,content);
+
+    // PRODUCT DETAILS
+    const body = document.createElement("div");
+    body.className = "product-showcase-body";
+
+    const heading = document.createElement("h3");
+    heading.className = "product-showcase-name";
+    heading.textContent = "⚡ " + product.name + " ⚡";
+
+    // FEATURES
+    const features = document.createElement("div");
+    features.className = "product-feature-chips";
+
+    (product.features || []).forEach(feature => {
+      const chip = document.createElement("div");
+      chip.className = "product-feature-chip";
+      chip.textContent = feature;
+      features.appendChild(chip);
+    });
+
+    // STARTING PRICE
+    const prices = product.packages.map(item => item[1]);
+    const minPrice = Math.min(...prices);
+
+    const price = document.createElement("div");
+    price.className = "product-showcase-price";
+    price.append("Starting from");
+
+    const amount = document.createElement("strong");
+    amount.textContent = "Rs. " + minPrice;
+    price.appendChild(amount);
+
+    // PURCHASE BUTTON
+    const buy = document.createElement("button");
+    buy.type = "button";
+    buy.className = "product-showcase-buy";
+    buy.textContent = "🔑 PURCHASE KEY";
+
+    // Connect to the ORIGINAL order modal.
+    buy.addEventListener("click", function() {
+      openOrder(index);
+    });
+
+    body.append(
+      heading,
+      features,
+      price,
+      buy
+    );
+
+    card.append(banner,body);
+    list.appendChild(card);
+  });
+}
+
+// Refresh product display with premium design.
+renderProducts();
+</script>
+<!-- END YAKA STORE PREMIUM DESIGN -->
+
 </body>
 </html>
