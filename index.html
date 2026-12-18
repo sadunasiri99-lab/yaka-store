@@ -73,6 +73,8 @@ nav a:hover{color:var(--cyan)}
   font-weight:bold;
   cursor:pointer;
 }
+
+/* HERO BANNER IMAGE */
 .hero{
   position:relative;
   overflow:hidden;
@@ -82,11 +84,16 @@ nav a:hover{color:var(--cyan)}
   justify-content:center;
   text-align:center;
   padding:65px 20px;
-  background:
-    linear-gradient(110deg,#061a38dd,#08102bdd),
-    radial-gradient(ellipse at 15% 50%,#006bff,transparent 38%),
-    radial-gradient(ellipse at 85% 40%,#7a19ff,transparent 35%);
+  background:#061329;
   border-bottom:2px solid var(--cyan);
+}
+.hero-banner-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
 }
 .hero:before,.hero:after{
   content:"";
@@ -95,11 +102,22 @@ nav a:hover{color:var(--cyan)}
   border:2px solid #00d9ff44;
   border-radius:50%;
   box-shadow:0 0 70px #007bff55;
+  z-index:1;
+  pointer-events:none;
 }
 .hero:before{left:-130px;top:20px}
 .hero:after{right:-130px;bottom:-100px}
-.hero-content{position:relative;z-index:2;max-width:850px}
-.crown{font-size:45px;color:var(--cyan);text-shadow:0 0 25px var(--cyan)}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:850px;
+  text-shadow:0 2px 12px #000;
+}
+.crown{
+  font-size:45px;
+  color:var(--cyan);
+  text-shadow:0 0 25px var(--cyan);
+}
 .hero h1{
   font-size:clamp(42px,8vw,78px);
   line-height:1;
@@ -215,6 +233,15 @@ nav a:hover{color:var(--cyan)}
   color:#e6f3ff;
   font-size:12px;
   margin:0;
+}
+.product-art .product-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:100%;
+  object-fit:cover;
+  z-index:2;
 }
 .product-info{padding:17px}
 .product-info ul{
@@ -431,6 +458,7 @@ footer{
 </header>
 
 <section class="hero">
+  <img src="images/yaka-banner.jpg" class="hero-banner-img" alt="YAKA STORE Banner">
   <div class="hero-content">
     <div class="crown">👑</div>
     <h1>YAKA <span>STORE</span></h1>
@@ -559,10 +587,10 @@ const db = firebase.firestore();
 const products = [
   {
     name:"DRIP CLIENT WIRE",
+    image:"images/drip-client.jpg",
     tag:"Proxy • VPN • Secure • Fast",
     symbol:"🌌",
-    glow:"#b000ff",image: "./images/drip.jpg",
-
+    glow:"#b000ff",
     features:["DRIP WIRE ANDROID / IOS","Stable & Fast"],
     packages:[
       ["1 Hour",150],["6 Hours",250],
@@ -634,7 +662,15 @@ function renderProducts(){
     const tag = document.createElement("p");
     tag.textContent = product.tag;
 
-    art.append(symbol,title,tag);
+    if(product.image){
+      const img = document.createElement("img");
+      img.className = "product-image";
+      img.src = product.image;
+      img.alt = product.name;
+      art.appendChild(img);
+    }else{
+      art.append(symbol,title,tag);
+    }
 
     const info = document.createElement("div");
     info.className = "product-info";
@@ -729,7 +765,6 @@ async function sendOrder(){
   messageBox.style.color = "#ffe35a";
   messageBox.textContent = "ඔබගේ Order එක Save කරමින් පවතී...";
 
-  // Prepare WhatsApp tab during the click to reduce popup blocking.
   const waTab = window.open("about:blank","_blank");
 
   try{
