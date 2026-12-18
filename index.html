@@ -1,358 +1,790 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YAKA STORE | Premium Digital Store</title>
-  <style>
-    :root {
-      --bg: #070913;
-      --panel: #0e1426;
-      --border: #223055;
-      --text: #f3f6ff;
-      --muted: #9fb0d6;
-      --neon-blue: #00d4ff;
-      --neon-pink: #ff2e93;
-      --ok: #22c55e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: radial-gradient(circle at top, #151b3b 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; }
-    a { color: inherit; text-decoration: none; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>YAKA STORE | Premium Digital Store</title>
 
-    /* Header */
-    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); background: rgba(7,9,19,.85); border-bottom: 1px solid var(--border); }
-    .nav { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { font-weight: 900; font-size: 1.2rem; letter-spacing: .8px; color: var(--neon-blue); }
-    .nav-links { display: flex; gap: 16px; font-size: .9rem; color: var(--muted); flex-wrap: wrap; align-items: center; }
-    .nav-links a:hover { color: #fff; }
-    .btn-wa-sm { background: var(--ok); color: #052e16; font-weight: 800; padding: 7px 12px; border-radius: 999px; font-size: .85rem; }
-
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 80px; }
-
-    /* Hero */
-    .hero {
-      position: relative; overflow: hidden; border-radius: 18px;
-      border: 1px solid rgba(0,212,255,.45);
-      box-shadow: 0 0 30px rgba(0,212,255,.15);
-      margin-bottom: 28px; min-height: 240px;
-      display: flex; align-items: flex-end;
-      background: linear-gradient(120deg, rgba(10,16,38,.92), rgba(255,46,147,.25)), url("./images/banner.jpg") center/cover no-repeat;
-    }
-    .hero-content { padding: 24px; max-width: 640px; }
-    .hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 900; text-shadow: 0 0 18px rgba(0,212,255,.45); }
-    .hero p { color: #dbeafe; margin: 8px 0 16px; font-size: .95rem; }
-    .btn-neon { background: linear-gradient(90deg, var(--neon-blue), #3b82f6); color: #061024; font-weight: 900; padding: 11px 18px; border-radius: 10px; border: none; cursor: pointer; display: inline-block; }
-
-    .section-title { font-size: 1.25rem; font-weight: 800; margin: 26px 0 14px; display: flex; align-items: center; gap: 8px; }
-
-    /* Products Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column; transition: .2s;
-    }
-    .card:hover, .card.active { border-color: var(--neon-blue); box-shadow: 0 0 22px rgba(0,212,255,.2); transform: translateY(-2px); }
-    .card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1f; display: block; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .tag { font-size: .74rem; color: var(--neon-pink); font-weight: 700; text-transform: uppercase; }
-    .card h3 { font-size: 1.05rem; }
-    .card p { color: var(--muted); font-size: .84rem; line-height: 1.4; }
-    .price { margin-top: auto; font-weight: 800; color: var(--neon-blue); font-size: 1rem; }
-    .btn-select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--neon-blue); background: rgba(0,212,255,.12); color: #fff; font-weight: 800; cursor: pointer; }
-    .btn-select:hover { background: var(--neon-blue); color: #051126; }
-
-    /* Checkout & Bank */
-    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 16px; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
-    input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070b16; color: #fff; }
-    .bank-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #070b16; border: 1px dashed #3b5284; border-radius: 12px; padding: 14px; }
-    .btn-copy { padding: 9px 14px; border-radius: 9px; border: 1px solid var(--neon-blue); background: transparent; color: var(--neon-blue); font-weight: 700; cursor: pointer; }
-    .btn-order { width: 100%; margin-top: 14px; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue)); color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; }
-    .status { margin-top: 10px; font-size: .9rem; min-height: 20px; }
-    .ok { color: #4ade80; }
-    .err { color: #f87171; }
-
-    /* Reviews & FAQ */
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .mini-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .mini-card p { color: var(--muted); font-size: .88rem; margin-top: 6px; line-height: 1.5; }
-
-    /* Floating WhatsApp */
-    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: var(--ok); color: #052e16; font-weight: 900; padding: 12px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-  </style>
+<style>
+:root{
+  --bg:#050b18;
+  --panel:#0b1730;
+  --blue:#087cff;
+  --cyan:#00e5ff;
+  --purple:#852cff;
+  --white:#f6f9ff;
+  --muted:#a9bad3;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--white);
+  background:
+    radial-gradient(circle at 15% 20%,#102c5a 0,transparent 30%),
+    radial-gradient(circle at 90% 45%,#21104b 0,transparent 28%),
+    var(--bg);
+  font-family:Arial,"Noto Sans Sinhala",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:15px 5%;
+  background:#030916ee;
+  border-bottom:1px solid #087cff88;
+  backdrop-filter:blur(15px);
+}
+.logo{
+  font-size:25px;
+  font-weight:1000;
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+.logo span{color:var(--cyan)}
+.logo small{
+  display:block;
+  color:#a9bad3;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:600;
+}
+nav{display:flex;align-items:center;gap:24px}
+nav a{
+  font-size:14px;
+  font-weight:bold;
+  color:#dceaff;
+  transition:.2s;
+}
+nav a:hover{color:var(--cyan)}
+.support-btn{
+  background:#05b94e;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  min-height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px;
+  background:
+    linear-gradient(110deg,#061a38dd,#08102bdd),
+    radial-gradient(ellipse at 15% 50%,#006bff,transparent 38%),
+    radial-gradient(ellipse at 85% 40%,#7a19ff,transparent 35%);
+  border-bottom:2px solid var(--cyan);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:2px solid #00d9ff44;
+  border-radius:50%;
+  box-shadow:0 0 70px #007bff55;
+}
+.hero:before{left:-130px;top:20px}
+.hero:after{right:-130px;bottom:-100px}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.crown{font-size:45px;color:var(--cyan);text-shadow:0 0 25px var(--cyan)}
+.hero h1{
+  font-size:clamp(42px,8vw,78px);
+  line-height:1;
+  margin:10px 0;
+  font-weight:1000;
+  text-shadow:0 0 30px #087cff99;
+}
+.hero h1 span{color:var(--cyan)}
+.hero-sub{
+  color:#ffe33d;
+  font-size:clamp(20px,4vw,34px);
+  font-weight:900;
+  margin:12px 0;
+}
+.hero p{color:#e4efff;line-height:1.8}
+.hero-features{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+.hero-features span{
+  background:#07172bdc;
+  border:1px solid #00d9ff77;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:13px;
+}
+.primary-btn{
+  display:inline-block;
+  border:0;
+  cursor:pointer;
+  color:#00101e;
+  background:linear-gradient(90deg,#00d9ff,#00a7ff);
+  font-size:17px;
+  font-weight:1000;
+  padding:16px 28px;
+  border-radius:13px;
+  box-shadow:0 0 25px #00cfff88;
+  transition:.2s;
+}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px #00cfff}
+.section{
+  max-width:1250px;
+  margin:auto;
+  padding:45px 5%;
+}
+.section-title{
+  text-align:center;
+  font-size:29px;
+  font-weight:1000;
+  margin:0 0 30px;
+}
+.section-title span{color:var(--cyan)}
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.product-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#10264b,#080f20);
+  border:1px solid #087cff;
+  border-radius:18px;
+  box-shadow:0 0 16px #006aff44;
+  transition:.25s;
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 26px #00bfff99;
+}
+.product-art{
+  min-height:185px;
+  padding:23px 12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 40%,var(--glow),transparent 58%),
+    linear-gradient(140deg,#111a3c,#07101e);
+}
+.product-art:before{
+  content:"";
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:var(--glow);
+  filter:blur(55px);
+  opacity:.55;
+  position:absolute;
+}
+.product-art .symbol{
+  position:relative;
+  font-size:55px;
+  filter:drop-shadow(0 0 15px var(--glow));
+}
+.product-art h3{
+  position:relative;
+  font-size:25px;
+  line-height:1.15;
+  margin:13px 0 5px;
+  font-weight:1000;
+  text-shadow:0 0 15px var(--glow);
+}
+.product-art p{
+  position:relative;
+  color:#e6f3ff;
+  font-size:12px;
+  margin:0;
+}
+.product-info{padding:17px}
+.product-info ul{
+  list-style:none;
+  padding:0;
+  margin:0 0 15px;
+  color:#d7e7ff;
+  font-size:13px;
+  line-height:1.9;
+}
+.product-info li:before{
+  content:"✓";
+  color:var(--cyan);
+  font-weight:bold;
+  margin-right:7px;
+}
+.price{
+  text-align:center;
+  font-size:16px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.price strong{font-size:25px;color:#ffe52e}
+.select-btn{
+  width:100%;
+  border:0;
+  border-radius:30px;
+  padding:13px;
+  cursor:pointer;
+  font-weight:1000;
+  color:white;
+  background:linear-gradient(90deg,#7b22ff,#087cff);
+  box-shadow:0 0 15px #087cff66;
+}
+.select-btn:hover{filter:brightness(1.2)}
+.info-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:18px;
+}
+.info-card{
+  background:linear-gradient(140deg,#101d39,#07101f);
+  border:1px solid #087cff;
+  border-radius:17px;
+  padding:23px;
+  box-shadow:0 0 16px #087cff33;
+}
+.info-card h3{
+  margin:0 0 16px;
+  font-size:18px;
+}
+.bank-line{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid #ffffff12;
+  font-size:13px;
+}
+.bank-line strong{color:var(--cyan);text-align:right}
+.bank-note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:15px}
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  text-align:center;
+}
+.benefit-icon{font-size:31px;color:var(--cyan);margin:6px}
+.benefits b{font-size:13px;line-height:1.5}
+.faq-list{max-width:800px;margin:auto}
+details{
+  background:#0c1930;
+  border:1px solid #21436b;
+  padding:17px;
+  border-radius:12px;
+  margin:10px 0;
+}
+summary{cursor:pointer;font-weight:bold;color:var(--cyan)}
+details p{color:var(--muted);font-size:14px;line-height:1.8}
+footer{
+  padding:30px 5%;
+  text-align:center;
+  border-top:1px solid #087cff;
+  background:#030916;
+  color:var(--muted);
+  font-size:13px;
+}
+.footer-logo{font-size:24px;font-weight:1000;color:white;margin-bottom:12px}
+.footer-logo span{color:var(--cyan)}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  padding:18px;
+  background:#000d;
+  align-items:center;
+  justify-content:center;
+}
+.modal-box{
+  width:100%;
+  max-width:430px;
+  background:linear-gradient(145deg,#15294a,#07101f);
+  border:1px solid var(--cyan);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 0 35px #008cff66;
+}
+.modal-box h2{color:var(--cyan);margin-top:0}
+.modal-box select{
+  width:100%;
+  padding:14px;
+  border:1px solid #365c88;
+  border-radius:10px;
+  background:#07101f;
+  color:white;
+  font-size:15px;
+  margin:10px 0;
+}
+.modal-price{
+  color:#ffe52e;
+  font-size:27px;
+  font-weight:1000;
+  text-align:center;
+  margin:15px;
+}
+.order-btn{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00d9ff,#087cff);
+  color:#00101b;
+  font-size:15px;
+  font-weight:1000;
+  cursor:pointer;
+}
+.order-btn:disabled{opacity:.5;cursor:wait}
+.close-btn{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:#293d59;
+  cursor:pointer;
+}
+#message{font-size:13px;line-height:1.7;margin-top:13px}
+.whatsapp-float{
+  position:fixed;
+  z-index:15;
+  bottom:20px;
+  right:20px;
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  background:#05c65c;
+  color:white;
+  box-shadow:0 0 22px #05c65c77;
+}
+@media(max-width:900px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .bank-card{grid-column:1/-1}
+}
+@media(max-width:600px){
+  header{padding:13px 4%;gap:8px}
+  .logo{font-size:19px}
+  nav{gap:10px}
+  nav a{font-size:11px}
+  nav a.hide-mobile{display:none}
+  .support-btn{padding:9px 11px;font-size:12px}
+  .hero{min-height:330px;padding:50px 15px}
+  .hero h1{font-size:43px}
+  .hero-sub{font-size:21px}
+  .products{gap:11px}
+  .product-art{min-height:145px;padding:12px 5px}
+  .product-art .symbol{font-size:38px}
+  .product-art h3{font-size:17px}
+  .product-art p{font-size:10px}
+  .product-info{padding:12px}
+  .product-info ul{font-size:11px;line-height:1.7}
+  .price{font-size:13px}
+  .price strong{font-size:21px}
+  .select-btn{padding:11px 5px;font-size:11px}
+  .section{padding:32px 4%}
+  .section-title{font-size:23px}
+  .info-grid{grid-template-columns:1fr}
+  .bank-card{grid-column:auto}
+  .benefits{grid-template-columns:repeat(4,1fr)}
+  .benefits b{font-size:11px}
+  .benefit-icon{font-size:25px}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#top">YAKA STORE</a>
-      <nav class="nav-links">
-        <a href="#top">Home</a>
-        <a href="#products-sec">Products</a>
-        <a href="#bank-sec">Bank Details</a>
-        <a href="#faq-sec">FAQ</a>
-        <a class="btn-wa-sm" id="navWaBtn" target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
+
+<header>
+  <a href="#" class="logo">👑 YAKA <span>STORE</span>
+    <small>PREMIUM DIGITAL STORE</small>
+  </a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#faq" class="hide-mobile">FAQ</a>
+    <a href="#bank" class="hide-mobile">Bank Details</a>
+    <button class="support-btn" onclick="openSupport()">WhatsApp</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="crown">👑</div>
+    <h1>YAKA <span>STORE</span></h1>
+    <div class="hero-sub">PREMIUM DIGITAL STORE</div>
+    <p>ඔබට අවශ්‍ය Premium Packages පහසුවෙන් Order කරන්න.</p>
+    <div class="hero-features">
+      <span>⚡ Fast Service</span>
+      <span>🛒 Easy Ordering</span>
+      <span>🛡️ Easy Payment</span>
     </div>
-  </header>
+    <a class="primary-btn" href="#products">🛒 ORDER NOW →</a>
+  </div>
+</section>
 
-  <main class="wrap" id="top">
-    <section class="hero">
-      <div class="hero-content">
-        <h1>YAKA STORE</h1>
-        <p>Fast Delivery • Easy Ordering • Bank Transfer + Instant WhatsApp Receipt</p>
-        <a class="btn-neon" href="#checkout-sec">ORDER NOW</a>
+<section class="section" id="products">
+  <h2 class="section-title">🎮 OUR <span>PRODUCTS</span></h2>
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="section" id="bank">
+  <h2 class="section-title">🏦 BANK <span>PAYMENT DETAILS</span></h2>
+
+  <div class="info-grid">
+    <div class="info-card bank-card">
+      <h3>🏦 Bank Transfer Details</h3>
+      <div class="bank-line"><span>Bank</span><strong>Bank of Ceylon (BOC)</strong></div>
+      <div class="bank-line"><span>Branch</span><strong>Biyagama</strong></div>
+      <div class="bank-line"><span>Account Name</span><strong>H s a s kumara</strong></div>
+      <div class="bank-line"><span>Account Number</span><strong>87839486</strong></div>
+      <p class="bank-note">ගෙවීම් සිදුකළ පසු WhatsApp හරහා Payment Receipt එක එවන්න.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>✨ OUR SERVICE</h3>
+      <div class="benefits">
+        <div><div class="benefit-icon">⚡</div><b>Easy<br>Ordering</b></div>
+        <div><div class="benefit-icon">🛡️</div><b>Order<br>Records</b></div>
+        <div><div class="benefit-icon">🎧</div><b>WhatsApp<br>Support</b></div>
+        <div><div class="benefit-icon">💎</div><b>Digital<br>Packages</b></div>
       </div>
-    </section>
+    </div>
 
-    <section id="products-sec">
-      <h2 class="section-title">OUR PRODUCTS</h2>
-      <div class="grid" id="productsGrid"></div>
-    </section>
+    <div class="info-card">
+      <h3>📩 PAYMENT INSTRUCTIONS</h3>
+      <p class="bank-note">
+        1. ඔබට අවශ්‍ය Product එක තෝරන්න.<br><br>
+        2. Package එක තෝරා Order කරන්න.<br><br>
+        3. Bank Transfer එක සිදුකරන්න.<br><br>
+        4. WhatsApp හරහා Payment Receipt එක එවන්න.
+      </p>
+    </div>
+  </div>
+</section>
 
-    <section id="checkout-sec" class="box" style="margin-top: 28px;">
-      <h2 class="section-title" style="margin-top:0;">PLACE ORDER</h2>
-      <div class="row">
-        <div>
-          <label for="productSelect">Product</label>
-          <select id="productSelect"></select>
-        </div>
-        <div>
-          <label for="packageSelect">Package</label>
-          <select id="packageSelect"></select>
-        </div>
-        <div>
-          <label for="customerInput">Customer Name / WhatsApp / ID</label>
-          <input id="customerInput" type="text" placeholder="e.g. Kasun / 07XXXXXXXX" />
-        </div>
-      </div>
+<section class="section" id="faq">
+  <h2 class="section-title">❓ HELP <span>CENTER</span></h2>
+  <div class="faq-list">
+    <details>
+      <summary>Order එකක් දාන්නේ කොහොමද?</summary>
+      <p>Products කොටසට ගිහින් අවශ්‍ය Product එක තෝරන්න. Package එක තෝරා Confirm Order ඔබන්න.</p>
+    </details>
+    <details>
+      <summary>Payment කරන්නේ කොහොමද?</summary>
+      <p>වෙබ් අඩවියේ Bank Payment Details යටතේ ඇති ගිණුමට මුදල් බැර කරන්න.</p>
+    </details>
+    <details>
+      <summary>Payment Receipt එක යවන්නේ කොහොමද?</summary>
+      <p>Order එක Confirm කළ පසු විවෘත වන WhatsApp Chat එකට Payment Receipt එක යවන්න. Message එක WhatsApp එකෙන් Send කළ යුතුයි.</p>
+    </details>
+    <details>
+      <summary>Account එකක් හදන්න ඕනද?</summary>
+      <p>නැහැ. Website එකෙන් Order කරන්න Customer Account එකක් අවශ්‍ය නැහැ.</p>
+    </details>
+  </div>
+</section>
 
-      <div id="bank-sec" class="bank-row">
-        <div id="bankText" style="font-size:.9rem; line-height:1.55;">
-          <strong>BANK PAYMENT DETAILS</strong><br />
-          Bank: BOC (Bank of Ceylon)<br />
-          Account Name: H A S Kumara<br />
-          Account No: <strong>0000000000</strong><br />
-          Branch: Biyagama
-        </div>
-        <button class="btn-copy" id="copyBankBtn" type="button">Copy Details</button>
-      </div>
+<footer>
+  <div class="footer-logo">👑 YAKA <span>STORE</span></div>
+  <p>Premium Digital Store</p>
+  <p>WhatsApp Support: 075 598 6313</p>
+  <p>© 2026 YAKA STORE. All Rights Reserved.</p>
+</footer>
 
-      <button class="btn-order" id="placeOrderBtn" type="button">Confirm Order & Open WhatsApp</button>
-      <div class="status" id="statusMsg"></div>
-    </section>
+<a class="whatsapp-float" href="https://wa.me/94755986313" target="_blank" rel="noopener" aria-label="WhatsApp Support">☎</a>
 
-    <section id="faq-sec" class="two-col" style="margin-top: 26px;">
-      <div class="mini-card">
-        <h3>CUSTOMER REVIEWS</h3>
-        <p>★★★★★ "Fast key delivery and clean support." — Verified Buyer</p>
-        <p>★★★★★ "Bank transfer + WhatsApp order flow is super easy." — Repeat Customer</p>
-      </div>
-      <div class="mini-card">
-        <h3>FAQ</h3>
-        <p><strong>How do I get my key?</strong> Place your order, pay via bank transfer, and send the slip on WhatsApp with your Order ID.</p>
-        <p><strong>Are orders logged?</strong> Yes, every order is recorded in Firestore with status <code>pending</code>.</p>
-      </div>
-    </section>
-  </main>
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <h2>🛒 PLACE YOUR ORDER</h2>
+    <p id="selectedProduct"></p>
 
-  <a class="wa-float" id="floatWaBtn" target="_blank" rel="noopener">WhatsApp Support</a>
+    <label for="package">ඔබට අවශ්‍ය Package එක තෝරන්න:</label>
+    <select id="package" onchange="updatePrice()"></select>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <div class="modal-price" id="price">Rs. 0</div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDWdM6EPdEyIn8WTyujNJiZcpB-RFLw",
-      authDomain: "yaka-store.firebaseapp.com",
-      projectId: "yaka-store",
-      storageBucket: "yaka-store.firebasestorage.app",
-      messagingSenderId: "196454692285",
-      appId: "1:196454692285:web:1d9b9e1407c8c40a24ced4",
-      measurementId: "G-9W586Z1N9"
-    };
+    <button class="order-btn" id="orderButton" onclick="sendOrder()">
+      CONFIRM ORDER
+    </button>
 
-    const WHATSAPP_NUMBER = "947XXXXXXXX"; // <-- Replace with your WhatsApp number (no +)
+    <div id="message" aria-live="polite"></div>
 
-    // Add as many products as you want here; put matching images inside ./images/
-    const PRODUCTS = [
-      {
-        id: "drip-client-wire",
-        name: "DRIP CLIENT WIRE",
-        tag: "Proxy • VPN • Fast",
-        desc: "DRIP WIRE Android / iOS • Stable & Fast",
-        priceText: "From Rs. 150",
-        image: "./images/drip.jpg",
-        packages: [
-          { label: "1 Day", price: 150 },
-          { label: "7 Days", price: 750 },
-          { label: "30 Days", price: 3000 }
-        ]
-      },
-      {
-        id: "rezzx-mods",
-        name: "REZZX MODS",
-        tag: "Non-Root • iOS",
-        desc: "Premium Mods • Android & iOS Packages",
-        priceText: "From Rs. 250",
-        image: "./images/rezzx.jpg",
-        packages: [
-          { label: "1 Day", price: 250 },
-          { label: "10 Days", price: 1800 },
-          { label: "30 Days", price: 3200 }
-        ]
-      },
-      {
-        id: "phantom-panel",
-        name: "PHANTOM PANEL",
-        tag: "Android • iOS",
-        desc: "Premium Panel Packages",
-        priceText: "From Rs. 150",
-        image: "./images/phantom.jpg",
-        packages: [
-          { label: "1 Hour", price: 150 },
-          { label: "7 Days", price: 900 },
-          { label: "30 Days", price: 2800 }
-        ]
-      },
-      {
-        id: "aim-hack",
-        name: "AIM HACK",
-        tag: "Android • iOS",
-        desc: "Premium Aim Packages",
-        priceText: "From Rs. 150",
-        image: "./images/aim.jpg",
-        packages: [
-          { label: "1 Day", price: 150 },
-          { label: "7 Days", price: 850 },
-          { label: "30 Days", price: 2600 }
-        ]
-      }
-    ];
+    <button class="close-btn" onclick="closeModal()">CLOSE</button>
+  </div>
+</div>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-    const gridEl = document.getElementById("productsGrid");
-    const productSelect = document.getElementById("productSelect");
-    const packageSelect = document.getElementById("packageSelect");
-    const customerInput = document.getElementById("customerInput");
-    const statusEl = document.getElementById("statusMsg");
-    const orderBtn = document.getElementById("placeOrderBtn");
+<script>
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyDVRM9GEPxNIy1n8WVTyUjWJiZcp0-RfLw",
+  authDomain: "yaka-store.firebaseapp.com",
+  projectId: "yaka-store",
+  storageBucket: "yaka-store.firebasestorage.app",
+  messagingSenderId: "196454692285",
+  appId: "1:196454692285:web:1d9b9e1407c8c40a24ced4",
+  measurementId: "G-9VW506ZHW9"
+};
 
-    const baseWaUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
-    document.getElementById("navWaBtn").href = baseWaUrl;
-    document.getElementById("floatWaBtn").href = baseWaUrl;
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-    let selectedProduct = PRODUCTS[0];
+// PRODUCTS AND PRICES
+const products = [
+  {
+    name:"DRIP CLIENT WIRE",
+    tag:"Proxy • VPN • Secure • Fast",
+    symbol:"🌌",
+    glow:"#b000ff",
+    features:["DRIP WIRE ANDROID / IOS","Stable & Fast"],
+    packages:[
+      ["1 Hour",150],["6 Hours",250],
+      ["12 Hours Option 1",350],["12 Hours Option 2",400],
+      ["1 Day",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  },
+  {
+    name:"REZZX MODS",
+    tag:"Non-Root + iOS",
+    symbol:"⚔️",
+    glow:"#8c35ff",
+    features:["Premium Mods","Android & iOS Packages"],
+    packages:[
+      ["2 Hours",250],["3 Hours",300],["6 Hours",350],
+      ["12 Hours",450],["1 Day",550],["3 Days",950],
+      ["7 Days",1300],["10 Days",1800]
+    ]
+  },
+  {
+    name:"PHANTOM PANEL",
+    tag:"Android + iOS",
+    symbol:"👾",
+    glow:"#00cfff",
+    features:["Premium Panel Packages","Android + iOS"],
+    packages:[
+      ["1 Hour",150],["6 Hours",250],["12 Hours",350],
+      ["1 Day",400],["3 Days",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  },
+  {
+    name:"AIM HACK",
+    tag:"Android + iOS",
+    symbol:"🎯",
+    glow:"#ff5b19",
+    features:["Premium Aim Packages","Android + iOS"],
+    packages:[
+      ["1 Hour",150],["6 Hours",250],["12 Hours",350],
+      ["1 Day",400],["3 Days",600],["7 Days",1000],
+      ["15 Days",1500],["30 Days",2000]
+    ]
+  }
+];
 
-    function populatePackages(product) {
-      packageSelect.innerHTML = "";
-      product.packages.forEach((pkg) => {
-        const opt = document.createElement("option");
-        opt.value = JSON.stringify(pkg);
-        opt.textContent = `${pkg.label} — Rs. ${pkg.price}`;
-        packageSelect.appendChild(opt);
-      });
+let currentProduct = null;
+let orderInProgress = false;
+
+function renderProducts(){
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+
+  products.forEach((product,index)=>{
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const art = document.createElement("div");
+    art.className = "product-art";
+    art.style.setProperty("--glow",product.glow);
+
+    const symbol = document.createElement("div");
+    symbol.className = "symbol";
+    symbol.textContent = product.symbol;
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const tag = document.createElement("p");
+    tag.textContent = product.tag;
+
+    art.append(symbol,title,tag);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const ul = document.createElement("ul");
+    product.features.forEach(feature=>{
+      const li = document.createElement("li");
+      li.textContent = feature;
+      ul.appendChild(li);
+    });
+
+    const minPrice = Math.min(...product.packages.map(p=>p[1]));
+    const price = document.createElement("div");
+    price.className = "price";
+    price.innerHTML = 'From <strong>Rs. ' + minPrice + '</strong>';
+
+    const button = document.createElement("button");
+    button.className = "select-btn";
+    button.textContent = "🛒 SELECT PACKAGE";
+    button.addEventListener("click",()=>openOrder(index));
+
+    info.append(ul,price,button);
+    card.append(art,info);
+    list.appendChild(card);
+  });
+}
+
+function openOrder(index){
+  currentProduct = products[index];
+
+  document.getElementById("selectedProduct").textContent =
+    currentProduct.name;
+
+  const select = document.getElementById("package");
+  select.innerHTML = "";
+
+  currentProduct.packages.forEach((item,index)=>{
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = item[0];
+    select.appendChild(option);
+  });
+
+  document.getElementById("message").textContent = "";
+  document.getElementById("orderButton").disabled = false;
+  document.getElementById("orderButton").textContent = "CONFIRM ORDER";
+  document.getElementById("orderModal").style.display = "flex";
+  updatePrice();
+}
+
+function updatePrice(){
+  if(!currentProduct) return;
+
+  const selected = currentProduct.packages[
+    Number(document.getElementById("package").value)
+  ];
+
+  document.getElementById("price").textContent =
+    "Rs. " + selected[1];
+}
+
+function closeModal(){
+  if(orderInProgress) return;
+  document.getElementById("orderModal").style.display = "none";
+}
+
+function openSupport(){
+  window.open("https://wa.me/94755986313","_blank","noopener");
+}
+
+async function sendOrder(){
+  if(!currentProduct || orderInProgress) return;
+
+  const button = document.getElementById("orderButton");
+  const messageBox = document.getElementById("message");
+
+  const selectedIndex = Number(document.getElementById("package").value);
+  const pack = currentProduct.packages[selectedIndex];
+
+  if(!pack) return;
+
+  const orderID = "YAKA-" + Date.now() + "-" +
+    Math.floor(Math.random()*9000+1000);
+
+  const productName = currentProduct.name;
+  const packageName = pack[0];
+  const price = pack[1];
+
+  orderInProgress = true;
+  button.disabled = true;
+  button.textContent = "SAVING ORDER...";
+  messageBox.style.color = "#ffe35a";
+  messageBox.textContent = "ඔබගේ Order එක Save කරමින් පවතී...";
+
+  // Prepare WhatsApp tab during the click to reduce popup blocking.
+  const waTab = window.open("about:blank","_blank");
+
+  try{
+    await db.collection("orders").add({
+      orderId: orderID,
+      product: productName,
+      package: packageName,
+      price: price,
+      status: "pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    const whatsappMessage =
+`🔥 YAKA STORE - NEW ORDER 🔥
+
+🆔 Order ID: ${orderID}
+
+🎮 Product: ${productName}
+📦 Package: ${packageName}
+💰 Price: Rs. ${price}
+
+📩 කරුණාකර ගෙවීම් රිසිට්පත මෙතැනට එවන්න.`;
+
+    const whatsappURL =
+      "https://wa.me/94755986313?text=" +
+      encodeURIComponent(whatsappMessage);
+
+    messageBox.style.color = "#54ffad";
+    messageBox.textContent =
+      "Order එක Database එකට Save වුණා. WhatsApp විවෘත වෙනවා...";
+
+    if(waTab){
+      waTab.location.href = whatsappURL;
+    }else{
+      window.location.href = whatsappURL;
     }
 
-    function renderGrid() {
-      gridEl.innerHTML = "";
-      productSelect.innerHTML = "";
+    button.textContent = "ORDER SAVED";
 
-      PRODUCTS.forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = p.name;
-        if (p.id === selectedProduct.id) opt.selected = true;
-        productSelect.appendChild(opt);
+  }catch(error){
+    if(waTab) waTab.close();
 
-        const card = document.createElement("article");
-        card.className = "card" + (p.id === selectedProduct.id ? " active" : "");
-        card.innerHTML = `
-          <img class="card-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
-          <div class="card-body">
-            <div class="tag">${p.tag}</div>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-            <div class="price">${p.priceText}</div>
-            <button class="btn-select" type="button">SELECT PACKAGE</button>
-          </div>
-        `;
-        card.querySelector("button").addEventListener("click", () => {
-          selectedProduct = p;
-          productSelect.value = p.id;
-          populatePackages(p);
-          renderGrid();
-          document.getElementById("checkout-sec").scrollIntoView({ behavior: "smooth" });
-        });
-        gridEl.appendChild(card);
-      });
+    console.error("Firebase order error:",error);
+    messageBox.style.color = "#ff7777";
+    messageBox.textContent =
+      "Order එක Save වුණේ නැහැ. Internet හෝ Firebase Rules පරීක්ෂා කරන්න. Error: " +
+      error.message;
 
-      populatePackages(selectedProduct);
-    }
+    button.disabled = false;
+    button.textContent = "TRY AGAIN";
+    orderInProgress = false;
+  }
+}
 
-    productSelect.addEventListener("change", () => {
-      const found = PRODUCTS.find((p) => p.id === productSelect.value);
-      if (found) {
-        selectedProduct = found;
-        populatePackages(found);
-        renderGrid();
-      }
-    });
+renderProducts();
+</script>
 
-    document.getElementById("copyBankBtn").addEventListener("click", async () => {
-      const text = document.getElementById("bankText").innerText.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        statusEl.className = "status ok";
-        statusEl.textContent = "Bank details copied!";
-      } catch {
-        statusEl.className = "status err";
-        statusEl.textContent = "Could not copy automatically.";
-      }
-    });
-
-    orderBtn.addEventListener("click", async () => {
-      const pkg = JSON.parse(packageSelect.value);
-      const customer = customerInput.value.trim() || "Guest";
-      const orderId = `YAKA-${Date.now()}`;
-
-      orderBtn.disabled = true;
-      statusEl.className = "status";
-      statusEl.textContent = "Saving order to Firestore...";
-
-      try {
-        await addDoc(collection(db, "orders"), {
-          orderId,
-          product: selectedProduct.name,
-          package: pkg.label,
-          price: pkg.price,
-          customer,
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-
-        statusEl.className = "status ok";
-        statusEl.textContent = `Order ${orderId} saved! Redirecting to WhatsApp...`;
-
-        const msg = encodeURIComponent(
-          `◆ YAKA STORE - NEW ORDER ◆\n• Order ID: ${orderId}\n• Product: ${selectedProduct.name}\n• Package: ${pkg.label}\n• Price: Rs. ${pkg.price}\n• Customer: ${customer}\nSending receipt now.`
-        );
-
-        setTimeout(() => {
-          window.open(`${baseWaUrl}?text=${msg}`, "_blank", "noopener,noreferrer");
-          orderBtn.disabled = false;
-        }, 650);
-      } catch (err) {
-        console.error(err);
-        statusEl.className = "status err";
-        statusEl.textContent = "Order save failed. Check Firestore rules/network.";
-        orderBtn.disabled = false;
-      }
-    });
-
-    renderGrid();
-  </script>
 </body>
 </html>
