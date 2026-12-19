@@ -757,17 +757,13 @@ function renderProducts(){
       ul.appendChild(li);
     });
 
-    const minPrice = Math.min(...product.packages.map(p=>p[1]));
-    const price = document.createElement("div");
-    price.className = "price";
-    price.innerHTML = 'From <strong>Rs. ' + minPrice + '</strong>';
-
+   
     const button = document.createElement("button");
     button.className = "select-btn";
-    button.textContent = "🛒 SELECT PACKAGE";
+    button.textContent = "🛒 BUY NOW";
     button.addEventListener("click",()=>openOrder(index));
 
-    info.append(ul,price,button);
+   info.append(ul,button);
     card.append(art,info);
     list.appendChild(card);
   });
