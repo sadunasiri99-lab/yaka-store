@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="si">
 <head>
@@ -346,7 +345,9 @@ footer{
 }
 .modal-box{
   width:100%;
-  max-width:430px;
+  max-width:450px;
+  max-height:92vh;
+  overflow-y:auto;
   background:linear-gradient(145deg,#15294a,#07101f);
   border:1px solid var(--cyan);
   border-radius:18px;
@@ -354,15 +355,50 @@ footer{
   box-shadow:0 0 35px #008cff66;
 }
 .modal-box h2{color:var(--cyan);margin-top:0}
-.modal-box select{
-  width:100%;
-  padding:14px;
-  border:1px solid #365c88;
+.package-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0 14px;
+  max-height:210px;
+  overflow-y:auto;
+}
+.pkg-card{
+  border:1px solid #2b4f7a;
+  background:#091529;
   border-radius:10px;
-  background:#07101f;
-  color:white;
-  font-size:15px;
-  margin:10px 0;
+  padding:10px;
+  cursor:pointer;
+  text-align:left;
+  transition:.15s;
+}
+.pkg-card:hover{border-color:var(--cyan)}
+.pkg-card.active{
+  border-color:var(--cyan);
+  background:#0d2547;
+  box-shadow:0 0 12px #00e5ff44;
+}
+.pkg-title{font-size:12px;font-weight:900;color:#fff}
+.pkg-price{font-size:13px;font-weight:900;color:#ffe52e;margin-top:3px}
+.modal-bank-box{
+  margin:12px 0;
+  padding:10px;
+  border-radius:12px;
+  background:#061022;
+  border:1px solid #087cff66;
+}
+.modal-bank-box img{
+  width:100%;
+  max-height:170px;
+  object-fit:contain;
+  border-radius:8px;
+  display:block;
+  margin-bottom:8px;
+}
+.modal-bank-text{
+  font-size:11px;
+  line-height:1.5;
+  color:#cfe2ff;
 }
 .modal-price{
   color:#ffe52e;
@@ -551,12 +587,23 @@ footer{
 <div class="modal" id="orderModal">
   <div class="modal-box">
     <h2>🛒 PLACE YOUR ORDER</h2>
-    <p id="selectedProduct"></p>
+    <p id="selectedProduct" style="margin:0 0 8px;font-weight:bold;"></p>
 
-    <label for="package">ඔබට අවශ්‍ය Package එක තෝරන්න:</label>
-    <select id="package" onchange="updatePrice()"></select>
+    <label>ඔබට අවශ්‍ය Package එක තෝරන්න:</label>
+    <div class="package-grid" id="packageGrid"></div>
 
     <div class="modal-price" id="price">Rs. 0</div>
+
+    <div class="modal-bank-box">
+      <div style="font-size:12px;font-weight:900;color:var(--cyan);margin-bottom:6px;">
+        🏦 PAYMENT METHODS / BANK DETAILS
+      </div>
+      <img src="images/bank.jpg" alt="Bank Transfer Details">
+      <div class="modal-bank-text">
+        <b>Bank:</b> Bank of Ceylon (BOC) • <b>Branch:</b> Biyagama<br>
+        <b>Name:</b> H s a s kumara • <b>Acc:</b> 87839486
+      </div>
+    </div>
 
     <button class="order-btn" id="orderButton" onclick="sendOrder()">
       CONFIRM ORDER
@@ -645,6 +692,7 @@ const products = [
 ];
 
 let currentProduct = null;
+let selectedPackageIndex = 0;
 let orderInProgress = false;
 
 function renderProducts(){
@@ -707,18 +755,29 @@ function renderProducts(){
 
 function openOrder(index){
   currentProduct = products[index];
+  selectedPackageIndex = 0;
 
   document.getElementById("selectedProduct").textContent =
     currentProduct.name;
 
-  const select = document.getElementById("package");
-  select.innerHTML = "";
+  const grid = document.getElementById("packageGrid");
+  grid.innerHTML = "";
 
-  currentProduct.packages.forEach((item,index)=>{
-    const option = document.createElement("option");
-    option.value = index;
-    option.textContent = item[0];
-    select.appendChild(option);
+  currentProduct.packages.forEach((item,idx)=>{
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "pkg-card" + (idx === 0 ? " active" : "");
+    card.innerHTML =
+      `<div class="pkg-title">${item[0]}</div>` +
+      `<div class="pkg-price">Rs. ${item[1]}</div>`;
+    card.addEventListener("click",()=>{
+      selectedPackageIndex = idx;
+      grid.querySelectorAll(".pkg-card").forEach((el,i)=>{
+        el.classList.toggle("active",i === idx);
+      });
+      updatePrice();
+    });
+    grid.appendChild(card);
   });
 
   document.getElementById("message").textContent = "";
@@ -731,9 +790,7 @@ function openOrder(index){
 function updatePrice(){
   if(!currentProduct) return;
 
-  const selected = currentProduct.packages[
-    Number(document.getElementById("package").value)
-  ];
+  const selected = currentProduct.packages[selectedPackageIndex] || currentProduct.packages[0];
 
   document.getElementById("price").textContent =
     "Rs. " + selected[1];
@@ -754,8 +811,7 @@ async function sendOrder(){
   const button = document.getElementById("orderButton");
   const messageBox = document.getElementById("message");
 
-  const selectedIndex = Number(document.getElementById("package").value);
-  const pack = currentProduct.packages[selectedIndex];
+  const pack = currentProduct.packages[selectedPackageIndex];
 
   if(!pack) return;
 
@@ -793,6 +849,12 @@ async function sendOrder(){
 🎮 Product: ${productName}
 📦 Package: ${packageName}
 💰 Price: Rs. ${price}
+
+🏦 *Bank Transfer Details*
+Bank: Bank of Ceylon (BOC)
+Branch: Biyagama
+Account Name: H s a s kumara
+Account Number: 87839486
 
 📩 කරුණාකර ගෙවීම් රිසිට්පත මෙතැනට එවන්න.`;
 
