@@ -904,6 +904,17 @@ function renderProducts(){
 
       art.append(symbol,title,tag);
     }
+if (product.maintenance) {
+  card.classList.add("is-maintenance");
+  const overlay = document.createElement("div");
+  overlay.className = "maintenance-overlay";
+  overlay.innerHTML = `
+    <span class="maintenance-pill">● OFFLINE</span>
+    <span class="maintenance-title">Under Maintenance</span>
+    <span class="maintenance-sub">Back soon</span>
+  `;
+  art.appendChild(overlay);
+}
 
     const info = document.createElement("div");
     info.className = "product-info";
