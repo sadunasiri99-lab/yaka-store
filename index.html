@@ -495,6 +495,41 @@ footer{
   border-color:#1d2836;
   box-shadow:0 12px 30px #00000099;
 }
+.product-art {
+  position: relative;
+  overflow: hidden;
+}
+.is-maintenance .product-art img {
+  filter: blur(2px) brightness(0.45);
+}
+.maintenance-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.maintenance-pill {
+  background: rgba(127, 29, 29, 0.9);
+  color: #fecaca;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.maintenance-title {
+  color: #fb923c;
+  font-weight: 800;
+  font-size: 15px;
+}
+.maintenance-sub {
+  color: #e5e7eb;
+  font-size: 12px;
+}
 
 </style>
 </head>
@@ -689,6 +724,7 @@ const products = [
     symbol:"👾",
     image:"images/PHANTOM.jpg",
     glow:"#00cfff",
+    maintenance: true,
     features:["Premium Panel Packages","Android + iOS"],
     packages:[
       ["1 Hour",150],["6 Hours",250],["12 Hours",350],
@@ -702,6 +738,7 @@ const products = [
     symbol:"🎯",
     image:"images/AIM HACK.jpg",
     glow:"#ff5b19",
+    maintenance: true,
     features:["Premium Aim Packages","Android + iOS"],
     packages:[
       ["1 Hour",150],["6 Hours",250],["12 Hours",350],
@@ -715,6 +752,7 @@ const products = [
     symbol: "⚡",
     image: "images/Drip Client APK Mod.jpg",
     glow: "#00e5ff",
+    maintenance: true,
     features: ["Drip Client APK Mod", "Instant Delivery"],
     packages: [
       ["3 HOURS", 50],
@@ -732,6 +770,7 @@ const products = [
     symbol: "🔵",
     image: "images/PATO TEAM BLUE NORMAL.jpg",
     glow: "#3b82f6",
+    maintenance: true,
     features: ["Pato Team Blue Normal", "Smooth Performance"],
     packages: [
       ["3 DAYS", 500],
@@ -746,6 +785,7 @@ const products = [
     symbol: "👑",
     image: "images/Premium Mod.jpg",
     glow: "#a855f7",
+    maintenance: true,
     features: ["Prime Mod Packages", "Fast Support"],
     packages: [
       ["1 DAY", 200],
@@ -759,6 +799,7 @@ const products = [
     symbol: "📱",
     image: "images/MYTH ANDROID + IOS.jpg",
     glow: "#22c55e",
+    maintenance: true,
     features: ["Android & iOS Support", "Multiple Durations"],
     packages: [
       ["1 HOUR", 150],
@@ -778,6 +819,7 @@ const products = [
     symbol: "🛡️",
     image: "images/X REG NON ROOT.jpg",
     glow: "#f59e0b",
+    maintenance: true,
     features: ["Non Root Support", "Quick Activation"],
     packages: [
       ["1 HOUR", 150],
@@ -794,6 +836,7 @@ const products = [
     symbol: "🔥",
     image: "images/BALA MOD NON ROOT.jpg",
     glow: "#ef4444",
+    maintenance: true,
     features: ["Non Root Packages", "Flexible Hours & Days"],
     packages: [
       ["1 HOUR", 100],
@@ -815,6 +858,7 @@ const products = [
     symbol: "🌐",
     image: "images/PATO REGEDIT PROXY.jpg",
     glow: "#06b6d4",
+    maintenance: true,
     features: ["Pato Regedit Proxy", "Stable Connection"],
     packages: [
       ["3 DAYS", 700],
