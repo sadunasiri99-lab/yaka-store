@@ -1297,11 +1297,15 @@ if (product.maintenance) {
     info.className = "product-info";
 
     const ul = document.createElement("ul");
-    product.features.forEach(feature=>{
-      const li = document.createElement("li");
-      li.textContent = feature;
-      ul.appendChild(li);
-    });
+  const featureList = Array.isArray(product.features)
+  ? product.features
+  : [product.tag, ...(product.plans || []).slice(0, 2).map((p) => p.label)].filter(Boolean);
+
+featureList.forEach((feature) => {
+  const li = document.createElement("li");
+  li.textContent = feature;
+  ul.appendChild(li);
+});
 
    
     const button = document.createElement("button");
