@@ -584,6 +584,13 @@ footer{
 
 <section class="section" id="products">
   <h2 class="section-title">🎮 OUR <span>PRODUCTS</span></h2>
+        <div id="categoryBar" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 18px;">
+        <button type="button" class="cat-btn active" data-cat="ALL">All</button>
+        <button type="button" class="cat-btn" data-cat="ANDROID">Android</button>
+        <button type="button" class="cat-btn" data-cat="IOS">iOS</button>
+        <button type="button" class="cat-btn" data-cat="PC">PC</button>
+        <button type="button" class="cat-btn" data-cat="BOT">Bot</button>
+      </div>
   <div class="products" id="productList"></div>
 </section>
 
@@ -1326,25 +1333,37 @@ function openOrder(index){
   document.getElementById("selectedProduct").textContent =
     currentProduct.name;
 
-  const grid = document.getElementById("packageGrid");
-  grid.innerHTML = "";
+const grid = document.getElementById("packageGrid");
+grid.innerHTML = "";
 
-  currentProduct.packages.forEach((item,idx)=>{
+const rawPackages = Array.isArray(currentProduct.packages)
+  ? currentProduct.packages
+  : (currentProduct.plans || []).map((p) => [p.label, String(p.price || "").replace(/[^\d.,]/g, "")]);
+
+if (rawPackages.length === 0) {
+  grid.innerHTML = `<div class="pkg-title">Packages not available</div>`;
+} else {
+  rawPackages.forEach((item, idx) => {
+    const label = Array.isArray(item) ? item[0] : item.label;
+    const priceText = Array.isArray(item) ? `Rs. ${item[1]}` : item.price;
+
     const card = document.createElement("button");
     card.type = "button";
     card.className = "pkg-card" + (idx === 0 ? " active" : "");
     card.innerHTML =
-      `<div class="pkg-title">${item[0]}</div>` +
-      `<div class="pkg-price">Rs. ${item[1]}</div>`;
-    card.addEventListener("click",()=>{
+      `<div class="pkg-title">${label}</div>` +
+      `<div class="pkg-price">${priceText}</div>`;
+    card.addEventListener("click", () => {
       selectedPackageIndex = idx;
-      grid.querySelectorAll(".pkg-card").forEach((el,i)=>{
-        el.classList.toggle("active",i === idx);
+      grid.querySelectorAll(".pkg-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
       });
-      updatePrice();
+      if (typeof updatePrice === "function") updatePrice();
     });
     grid.appendChild(card);
   });
+  if (typeof updatePrice === "function") updatePrice();
+
 
   document.getElementById("message").textContent = "";
   document.getElementById("orderButton").disabled = false;
@@ -1456,6 +1475,24 @@ Account Number: 87839486
 }
 
 renderProducts();
+  let selectedCategory = "ALL";
+function getCatRank(p) {
+  const t = (p.tag || "").toLowerCase(), n = (p.name || "").toLowerCase();
+  if (t.includes("android")) return 1;
+  if (t.includes("ios")) return 2;
+  if (t.includes("pc")) return 3;
+  if (t.includes("bot") || t.includes("other") || n.includes("bot") || n.includes("glory")) return 4;
+  return 5;
+}
+document.querySelectorAll("#categoryBar .cat-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    selectedCategory = btn.dataset.cat || "ALL";
+    document.querySelectorAll("#categoryBar .cat-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (typeof renderProducts === "function") renderProducts();
+  });
+});
+
 </script>
 
 </body>
